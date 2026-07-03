@@ -1,0 +1,109 @@
+/* ==========================================================================
+   1. VARIABEL WARNA (Global)
+   ========================================================================== */
+:root {
+    --warna-utama: #f87275;
+    --warna-teks: #4a4a4a;
+    --warna-hitam: #0b0a0a;
+    --warna-gelap: #212529;
+    --warna-bayangan: rgba(0, 0, 0, 0.1);
+}
+
+/* ==========================================================================
+   2. FONT & GAYA DASAR (Modern, Bersih, & Estetik)
+   ========================================================================== */
+/* Font ini akan otomatis menyesuaikan yang terbaik di setiap perangkat */
+body, .navbar, .btn, .card-title, h1, h2, h3, h4, h5, p, label {
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+
+body {
+    background-color: #f8f9fa;
+    color: var(--warna-teks);
+    line-height: 1.6; /* Membuat tulisan lebih nyaman dibaca */
+}
+
+/* ==========================================================================
+   3. HEADER & NAVIGASI
+   ========================================================================== */
+.navbar-custom {
+    background-color: var(--warna-utama) !important;
+    color: var(--warna-hitam) !important;
+}
+
+/* ==========================================================================
+   4. FOOTER
+   ========================================================================== */
+.custom-footer {
+    background-color: var(--warna-utama) !important;
+    color: var(--warna-hitam) !important;
+    font-size: 0.85rem;
+    padding: 10px;
+    text-align: center;
+}
+.custom-footer i {
+    font-size: 0.9rem;      
+    margin-right: 4px;      
+    vertical-align: middle; 
+}
+
+/* Memastikan tombol login konsisten dengan warna utama */
+.btn-primary-custom {
+    background-color: #f292bc !important;
+    border: none;
+    color: white;
+    font-weight: bold;
+    border-radius: 8px;
+    transition: 0.3s;
+}
+
+.btn-primary-custom:hover {
+    background-color: #e07ea8 !important;
+}
+/* ==========================================================================
+   5. STYLING KHUSUS LOGIN (Hitam-Putih & Minimalis)
+   ========================================================================== */
+
+/* Judul Login: Hitam, Tebal, dan Kapital */
+.judul-login {
+    color: #000000 !important;
+    font-weight: 800 !important;
+    text-transform: uppercase;
+}
+
+/* Kotak Input: Hitam-Putih Bersih */
+.form-control {
+    border: 1px solid #ced4da !important;
+    background-color: #ffffff !important;
+    color: #000000 !important;
+    border-radius: 6px !important;
+}
+
+.form-control:focus {
+    border-color: #000000 !important;
+    box-shadow: 0 0 0 0.2rem rgba(0,0,0,0.1) !important;
+}
+
+/* Tombol Login: Hitam */
+.btn-login-hitam {
+    background-color: #000000 !important;
+    color: #ffffff !important;
+    font-weight: 700 !important;
+    border-radius: 6px !important;
+    border: none !important;
+    transition: 0.3s;
+}
+
+.btn-login-hitam:hover {
+    background-color: #333333 !important;
+}
+/* Styling khusus foto profil */
+.profile-img {
+    width: 150px;           /* Ukuran lebar foto */
+    height: 150px;          /* Ukuran tinggi foto */
+    object-fit: cover;      /* Agar gambar tidak gepeng/distorsi */
+    border-radius: 50%;     /* Membuat foto menjadi bulat */
+    border: 5px solid #f8f9fa; /* Memberi bingkai putih di sekeliling foto */
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2); /* Memberi efek bayangan agar terlihat timbul */
+    margin-bottom: 20px;    /* Memberi jarak bawah */
+}

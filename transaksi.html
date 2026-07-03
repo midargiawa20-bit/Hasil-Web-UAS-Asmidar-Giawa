@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Transaksi Online Shop Midar</title>
+  
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-light navbar-custom sticky-top shadow">
+            <div class="container">
+                <a class="navbar-brand d-flex align-items-center fw-bold text-uppercase" href="index.html">
+                    <img src="logo.png" alt="Logo Urban Style" width="40" class="me-2 d-inline-block align-text-top">
+                    Asmidar_Style
+                </a>
+                
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav ms-auto gap-2 text-uppercase fw-semibold">
+                        <li class="nav-item">
+                            <a class="nav-link active" href="index.html">BERANDA</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="transaksi.html">TRANSAKSI</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="Profil.html">PROFIL</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="login.html">LOGIN</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+
+    <div class="container my-5">
+        <h2 class="fw-bold mb-4 border-bottom pb-2 text-uppercase">Formulir Pemesanan</h2>
+        
+        <div class="row g-4">
+            <div class="col-lg-7">
+                <div class="card p-4 shadow-sm border-0">
+                    <h5 class="fw-bold mb-3 text-uppercase">Data Pengiriman</h5>
+                    <form>
+                        <div class="mb-3">
+                            <label for="nama" class="form-label fw-semibold">Nama Lengkap</label>
+                            <input type="text" class="form-control" id="nama" placeholder="Masukkan nama Anda" required>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="alamat" class="form-label fw-semibold">Alamat Lengkap</label>
+                            <textarea class="form-control" id="alamat" rows="3" placeholder="Nama jalan, nomor rumah, RT/RW, kecamatan" required></textarea>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="produk" class="form-label fw-semibold">Pilih Produk</label>
+                                <select class="form-select" id="produk" required>
+                                    <option value="" selected disabled>Pilih item...</option>
+                                    <option value="299000">Kaos Denim - Rp 259.000</option>
+                                    <option value="179000">Denim Vintage - Rp 179.000</option>
+                                    <option value="200000">Outfit Calm - Rp 179.000</option>
+                                    <option value="299000">Setelan Set - Rp .200.000</option>
+                                    <option value="179000">Style blue - Rp 300.000</option>
+                                    <option value="200000">Style brown - Rp 250.000</option>
+                                    <option value="299000">Setelan Set Hitam - Rp .200.000</option>
+                                    <option value="179000">Setelan Set dengan kerah - Rp 300.000</option>
+                                </select>
+                            </div>
+                            
+                        <div class="col-md-6 mb-3">
+                        <label for="jumlah" class="form-label fw-semibold">Jumlah (Qty)</label>
+                        <input type="number" class="form-control" id="jumlah" min="1" value="1" required>
+                        </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="metode" class="form-label fw-semibold">Metode Pembayaran</label>
+                            <select class="form-select" id="metode" required>
+                                <option value="transfer">Transfer Bank (Virtual Account)</option>
+                                <option value="cod">Cash on Delivery (COD)</option>
+                                <option value="ewallet">E-Wallet (Dana/OVO/Gopay)</option>
+                            </select>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <div class="col-lg-5">
+                <div class="card p-4 shadow-sm border-0 bg-white">
+                    <h5 class="fw-bold mb-3 text-uppercase">Ringkasan Belanja</h5>
+                    <hr>
+                    <div class="d-flex justify-content-between mb-2">
+                        <span class="text-muted">Total Harga Produk</span>
+                        <span class="fw-semibold" id="subtotal">-</span>
+                    </div>
+                    <div class="d-flex justify-content-between mb-2">
+                        <span class="text-muted">Biaya Pengiriman</span>
+                        <span class="text-success fw-semibold">Gratis Ongkir</span>
+                    </div>
+                    <hr>
+                    <div class="d-flex justify-content-between mb-4">
+                        <span class="fw-bold fs-5">Total Pembayaran</span>
+                        <span class="fw-bold fs-5 text-dark" id="total-bayar">-</span>
+                    </div>
+                    <button type="submit" class="btn btn-dark w-100 fw-bold py-2.5 text-uppercase" onclick="prosesTransaksi()">Konfirmasi Pesanan</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="container mt-5">
+    <h3 class="fw-bold mb-3 border-bottom pb-2">Daftar Transaksi</h3>
+    <table class="table table-bordered table-hover">
+        <thead class="table-dark">
+            <tr>
+                <th>Tanggal</th>
+                <th>Nama</th>
+                <th>Produk</th>
+                <th>Jumlah</th>
+                <th>Total</th>
+            </tr>
+        </thead>
+        <tbody id="tabel-body">
+            </tbody>
+    </table>
+</div>
+ <script>
+
+window.onload = function() {
+
+    tampilkanData();
+
+};
+
+
+function prosesTransaksi() {
+    const nama = document.getElementById('nama').value;
+    const alamat = document.getElementById('alamat').value;
+    const produkSelect = document.getElementById('produk');
+    const namaProduk = produkSelect.options[produkSelect.selectedIndex].text;
+    const jumlah = document.getElementById('jumlah').value;
+    const total = document.getElementById('total-bayar').innerText;
+
+    if (nama === "" || alamat === "" || produkSelect.value === "") {
+        alert("Mohon lengkapi semua data pengiriman dan pilih produk!");
+        return; 
+    }
+    const transaksiBaru = {
+        tanggal: new Date().toLocaleDateString('id-ID'),
+        nama: nama,
+        produk: namaProduk,
+        jumlah: jumlah,
+        total: total
+    };
+    let daftarTransaksi = JSON.parse(localStorage.getItem('riwayatTransaksi')) || [];
+    daftarTransaksi.push(transaksiBaru);
+    localStorage.setItem('riwayatTransaksi', JSON.stringify(daftarTransaksi));
+    tampilkanData();
+    alert('Terima kasih ' + nama + ', pesanan Anda berhasil disimpan!');
+
+    document.querySelector('form').reset();
+    document.getElementById('subtotal').innerText = "-";
+    document.getElementById('total-bayar').innerText = "-";
+}
+function tampilkanData() {
+    const tbody = document.getElementById('tabel-body');
+    const daftar = JSON.parse(localStorage.getItem('riwayatTransaksi')) || [];
+
+    tbody.innerHTML = ""; 
+    daftar.forEach(item => {
+        const row = `<tr>
+            <td>${item.tanggal}</td>
+            <td>${item.nama}</td>
+            <td>${item.produk}</td>
+            <td>${item.jumlah}</td>
+            <td>${item.total}</td>
+        </tr>`;
+        tbody.innerHTML += row;
+    });
+}
+const produkSelect = document.getElementById('produk');
+const jumlahInput = document.getElementById('jumlah');
+const subtotalText = document.getElementById('subtotal');
+const totalText = document.getElementById('total-bayar');
+
+function hitungTotal() {
+    const harga = parseInt(produkSelect.value) || 0;
+    const jumlah = parseInt(jumlahInput.value) || 0;
+    const total = harga * jumlah;
+
+    if (harga > 0) {
+        subtotalText.innerText = "Rp " + total.toLocaleString('id-ID');
+        totalText.innerText = "Rp " + total.toLocaleString('id-ID');
+    } else {
+        subtotalText.innerText = "-";
+        totalText.innerText = "-";
+    }
+}
+produkSelect.addEventListener('change', hitungTotal);
+jumlahInput.addEventListener('input', hitungTotal);
+</script> 
+<footer class="custom-footer py-2 mt-5">
+        <div class="container text-center">
+            <div class="d-flex flex-column align-items-center justify-content-center">
+                <p class="mb-1 fw-bold">&copy; Midar Online Shop. All Rights Reserved.</p>
+            </div>
+            <div class="mb-2">
+                <span class="mx-2"><i class="bi bi-whatsapp"></i> 0852-7783-8363</span>
+                <span class="mx-2"><i class="bi bi-envelope-fill"></i> midargiawa20@gmail.com</span>
+            </div>
+        </div>
+</footer>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</body>
+</html>
